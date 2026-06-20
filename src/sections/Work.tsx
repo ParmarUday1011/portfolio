@@ -11,7 +11,17 @@ interface WorkProps {
   onSetCursor: (text: string, isHovering: boolean) => void;
 }
 
-const projects = [
+interface ProjectItem {
+  image: string;
+  title: string;
+  category: string;
+  description: string;
+  link: string;
+  hasImage: boolean;
+  accent?: string;
+}
+
+const projects: ProjectItem[] = [
   {
     image: tasteHavenImg,
     title: 'TASTE HAVEN',

@@ -11,20 +11,22 @@ import Contact from './sections/Contact';
 import Footer from './sections/Footer';
 
 export default function App() {
-;
+  const handleCursor = (_text: string, _isHovering: boolean) => {
+    // no-op cursor handler for components that expect a callback
+  };
 
   return (
     <div>
-      <Navigation />
+      <Navigation onSetCursor={handleCursor} />
       <main>
         <Hero />
         <About />
-        <Work />
+        <Work onSetCursor={handleCursor} />
         <Skills />
         <Experience />
         <Education />
         <Services />
-        <Contact/>
+        <Contact onSetCursor={handleCursor} />
       </main>
       <Footer />
     </div>

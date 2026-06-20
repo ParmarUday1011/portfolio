@@ -6,7 +6,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const iconBase = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
 
-const services = [
+interface ServiceFeature {
+  title: string;
+  description: string;
+  icons: Array<{ src: string; label: string; glow: string; invert?: boolean }>;
+}
+
+const services: ServiceFeature[] = [
   {
     title: 'FRONTEND DEVELOPMENT',
     description:
