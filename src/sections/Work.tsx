@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import tasteHavenImg from '../assets/tastehaven-project.png';
 import hmsImg from '../assets/hms-project.png';
+import portfolioImg from '../assets/portfolio.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +23,14 @@ interface ProjectItem {
 }
 
 const projects: ProjectItem[] = [
+  {
+    image: portfolioImg,
+    title: 'PORTFOLIO',
+    category: 'REACT · TYPESCRIPT · TAILWIND CSS · GSAP',
+    description: 'Personal portfolio showcasing projects, experience, and skills with smooth animations, responsive design, and interactive UI elements.',
+    link: '/',
+    hasImage: true,
+  },
   {
     image: tasteHavenImg,
     title: 'TASTE HAVEN',
@@ -253,15 +262,15 @@ export default function Work({ onSetCursor }: WorkProps) {
               </div>
 
               {/* Meta */}
-              <div className="project-meta" style={{ marginTop: 18, opacity: 0 }}>
+              <div className="project-meta" style={{ marginTop: 18, opacity: 0, padding: '0 20px 20px 20px' }}>
                 <span className="font-mono-label" style={{ color: 'rgba(255,255,255,0.6)' }}>{project.category}</span>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, lineHeight: 1.6, color: 'rgba(255,255,255,0.5)', marginTop: 8, marginBottom: 14 }}>
                   {project.description}
                 </p>
                 <span
                   className="project-link inline-flex items-center gap-2"
-                  style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 500, color: '#FFFFFF', cursor: 'pointer', transition: 'transform 0.2s ease, color 0.2s ease' }}
-                  onMouseEnter={(e) => { gsap.to(e.currentTarget, { x: 6, color: '#ff8a00', duration: 0.2, ease: 'power1.out' }); }}
+                  style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 500, color: '#FFFFFF', cursor: 'pointer', transition: 'transform 0.2s ease, color 0.2s ease', display: 'inline-flex' }}
+                  onMouseEnter={(e) => { gsap.to(e.currentTarget, { x: 3, color: '#ff8a00', duration: 0.2, ease: 'power1.out' }); }}
                   onMouseLeave={(e) => { gsap.to(e.currentTarget, { x: 0, color: '#FFFFFF', duration: 0.2, ease: 'power1.out' }); }}
                 >
                   VIEW PROJECT {project.hasImage ? <ArrowRight size={14} /> : <ExternalLink size={13} />}
