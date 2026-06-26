@@ -49,6 +49,20 @@ const projects: ProjectItem[] = [
   },
 ];
 
+const workStyles = `
+.work-grid {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+@media (max-width: 767px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+`;
+
 export default function Work({ onSetCursor }: WorkProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -137,7 +151,9 @@ export default function Work({ onSetCursor }: WorkProps) {
   }, []);
 
   return (
-    <section
+    <>
+      <style>{workStyles}</style>
+      <section
       ref={sectionRef}
       id="work"
       style={{ backgroundColor: '#101010', padding: 'clamp(60px, 10vw, 80px) 0', minHeight: '100vh', display: 'flex', alignItems: 'center' }}
@@ -150,7 +166,7 @@ export default function Work({ onSetCursor }: WorkProps) {
 
         <div
           ref={cardsRef}
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 28 }}
+          className="work-grid"
         >
           {projects.map((project) => (
             <a
@@ -281,5 +297,6 @@ export default function Work({ onSetCursor }: WorkProps) {
         </div>
       </div>
     </section>
+    </>
   );
 }

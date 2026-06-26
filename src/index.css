@@ -26,6 +26,14 @@
     --radius: 0.5rem;
   }
 
+  html {
+    overflow-x: hidden;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: #101010;

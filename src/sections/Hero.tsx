@@ -13,7 +13,8 @@ const heroStyles = `
 .hero-text .font-mono-label { color: rgba(255,255,255,0.72); margin-bottom: 22px; font-size: 11px; letter-spacing: 0.15em; }
 @media (min-width: 768px) {
   .hero-section { flex-direction: row; }
-  .hero-image { width: 52%; min-width: 520px; height: 100vh; }
+  .hero-section > * { min-width: 0; }
+  .hero-image { width: 52%; min-width: 0; height: 100vh; }
   .hero-text { width: 48%; margin: 0 0 0 auto; }
 }
 `;
